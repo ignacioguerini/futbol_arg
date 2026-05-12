@@ -1,0 +1,139 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #1a1a2e;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #aaa;
+    font-size: 1rem;
+}
+
+/* Buscador */
+.buscador {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 30px 20px;
+    flex-wrap: wrap;
+}
+
+.buscador input {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    width: 300px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.buscador input:focus {
+    border-color: #1a1a2e;
+}
+
+.buscador button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #1a1a2e;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+.buscador button:hover {
+    background-color: #16213e;
+}
+
+/* Contador */
+.contador {
+    text-align: center;
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+/* Grilla de tarjetas */
+.grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 20px 40px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Tarjeta de jugador */
+.tarjeta {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.tarjeta h2 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #1a1a2e;
+}
+
+.tarjeta p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.tarjeta .posicion {
+    display: inline-block;
+    background-color: #e8f0fe;
+    color: #1a1a2e;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+}
+
+.tarjeta .club {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Error */
+.error {
+    text-align: center;
+    color: #c0392b;
+    padding: 10px;
+    font-size: 0.95rem;
+}
+
+.oculto {
+    display: none;
+}
