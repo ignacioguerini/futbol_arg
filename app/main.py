@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import engine, Base
 import app.models  # noqa: F401
-from app.routers import players
+from app.routers import players, reviews  # ← agregás reviews acá
 
 Base.metadata.create_all(bind=engine)
 
@@ -12,7 +12,6 @@ app = FastAPI(
     version="0.3.0",
 )
 
-# Permite que el navegador se comunique con la API
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -21,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(players.router)
+app.include_router(reviews.router)  # ← y lo registrás acá
 
 @app.get("/", tags=["Health"])
 def root():

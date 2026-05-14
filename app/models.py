@@ -2,7 +2,8 @@ from sqlalchemy import Column, Integer, String, Float, Text, ForeignKey, Enum as
 from sqlalchemy.orm import relationship
 from enum import Enum
 from app.database import Base
-
+from datetime import datetime, timezone
+from sqlalchemy import Column, Integer, String, Float, Text, ForeignKey, Enum as SAEnum, DateTime
 
 class Position(str, Enum):
     ARQUERO = "Arquero"
@@ -36,37 +37,26 @@ class Player(Base):
 
     reviews = relationship("Review", back_populates="player", cascade="all, delete-orphan")
 
-
 class User(Base):
-    """
-    Usuario de la plataforma. Puede escribir reseñas sobre jugadores.
-    """
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(50), unique=True, nullable=False, index=True)
     email = Column(String(120), unique=True, nullable=False)
-    hashed_password = Column(String(255), nullable=False)  # nunca guardar contraseña en texto plano
+    hashed_password = Column(String(255), nullable=False)
 
-    reviews = relationship("Review", back_populates="user", cascade="all, delete-orphan")
-
+    # reviews lo agregamos cuando implementemos usuarios, por ahora lo sacamos
 
 class Review(Base):
-    """
-    Reseña que un usuario escribe sobre un jugador.
-    Incluye un puntaje del 1 al 10 y un comentario opcional.
-    """
     __tablename__ = "reviews"
 
     id = Column(Integer, primary_key=True, index=True)
-    score = Column(Float, nullable=False)        # puntaje: 1.0 a 10.0
-    comment = Column(Text, nullable=True)
-
     player_id = Column(Integer, ForeignKey("players.id"), nullable=False)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    rating = Column(Float, nullable=False)
+    description = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     player = relationship("Player", back_populates="reviews")
-    user = relationship("User", back_populates="reviews")
 
 class Club(str, Enum):
     RIVER_PLATE = "River Plate"
