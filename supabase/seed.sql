@@ -1,0 +1,28 @@
+-- Jugadores de ejemplo (generado desde app/seed.py). Ejecutar DESPUES de schema.sql.
+insert into public.players (name, nationality, age, position, club, bio) values
+  ('Agustín Heredia', 'Argentina', 28, 'Defensor Central', 'Boca Juniors', null),
+  ('Agustín Marchesín', 'Argentina', 38, 'Arquero', 'Boca Juniors', null),
+  ('Agustín Martegani', 'Argentina', 26, 'Mediocampista Central', 'Boca Juniors', null),
+  ('Ander Herrera', 'España', 36, 'Mediocampista Central', 'Boca Juniors', null),
+  ('Ayrton Costa', 'Argentina', 26, 'Defensor Central', 'Boca Juniors', null),
+  ('Camilo Rey', 'Argentina', 20, 'Mediocampista Central', 'Boca Juniors', null),
+  ('Javier García', 'Argentina', 39, 'Arquero', 'Boca Juniors', null),
+  ('Jorge Nicolás Figal', 'Argentina', 32, 'Defensor Central', 'Boca Juniors', null),
+  ('Juan Barinaga', 'Argentina', 25, 'Lateral Derecho', 'Boca Juniors', null),
+  ('Juan Ramirez', 'Argentina', 32, 'Volante Izquierdo', 'Boca Juniors', null),
+  ('Kevin Zenon', 'Argentina', 24, 'Mediocampista Central', 'Boca Juniors', null),
+  ('Lautaro Blanco', 'Argentina', 27, 'Lateral Izquierdo', 'Boca Juniors', null),
+  ('Lautaro Di Lollo', 'Argentina', 22, 'Defensor Central', 'Boca Juniors', null),
+  ('Leandro Brey', 'Argentina', 23, 'Arquero', 'Boca Juniors', null),
+  ('Leandro Paredes', 'Argentina', 31, 'Mediocampista Defensivo', 'Boca Juniors', null),
+  ('Malcom Braida', 'Argentina', 28, 'Volante Izquierdo', 'Boca Juniors', null),
+  ('Marcelo Weigandt', 'Argentina', 26, 'Lateral Derecho', 'Boca Juniors', null),
+  ('Marco Pellegrino', 'Argentina', 23, 'Defensor Central', 'Boca Juniors', null),
+  ('Milton Delgado', 'Argentina', 20, 'Mediocampista Defensivo', 'Boca Juniors', null),
+  ('Rodrigo Battaglia', 'Argentina', 34, 'Mediocampista Defensivo', 'Boca Juniors', null),
+  ('Santiago Ascacibar', 'Argentina', 29, 'Mediocampista Central', 'Boca Juniors', null),
+  ('Tomás Aranda', 'Argentina', 19, 'Mediocampista Central', 'Boca Juniors', null),
+  ('Tomás Belmonte', 'Argentina', 27, 'Mediocampista Central', 'Boca Juniors', null),
+  ('Walter Molas', 'Paraguay', 21, 'Defensor Central', 'Boca Juniors', null),
+  ('Williams Alarcón', 'Chile', 25, 'Mediocampista Central', 'Boca Juniors', null)
+on conflict (name, club) do nothing;

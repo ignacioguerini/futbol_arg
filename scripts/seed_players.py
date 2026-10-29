@@ -2,6 +2,8 @@ import os
 import sys
 import requests
 from dotenv import load_dotenv
+import time
+import requests
 
 # Permite importar desde la carpeta app/
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -101,6 +103,16 @@ MAPEO_CLUBES = {
     "Colon": Club.COLON,
     "Barracas Central": Club.BARRACAS,
     "Deportivo Riestra": Club.RIESTRA,
+    "Gimnasia L.P.": Club.GIMNASIA,
+    "Belgrano Cordoba": Club.BELGRANO,
+    "Defensa Y Justicia": Club.DEFENSA,
+    "Estudiantes L.P.": Club.ESTUDIANTES,
+    "Talleres Cordoba": Club.TALLERES,
+    "Argentinos JRS": Club.ARGENTINOS_JUNIORS,  # verifica si existe en ClubEnum
+    "Independ. Rivadavia": Club.INDEPENDIENTE_RIVADAVIA,
+    "Sarmiento Junin": Club.SARMIENTO,
+    "Instituto Cordoba": Club.INSTITUTO,
+    "Central Cordoba de Santiago": Club.CENTRAL_CORDOBA,
 }
 
 
@@ -147,29 +159,51 @@ def obtener_equipos_liga() -> list[dict]:
     print(f"✅ {len(equipos)} equipos encontrados.")
     return equipos
 
-
 def obtener_jugadores_equipo(team_id: int, team_name: str) -> list[dict]:
-    """
-    Llama a la API y obtiene todos los jugadores
-    de un equipo específico.
-    """
-    respuesta = requests.get(
-        f"{BASE_URL}/players",
-        headers=HEADERS,
-        params={
-            "team": team_id,
-            "season": TEMPORADA,
-            "league": LIGA_PROFESIONAL_ID,
-        }
-    )
+    jugadores_total = []
+    pagina = 1
 
-    if respuesta.status_code != 200:
-        print(f"  ⚠️  Error al obtener jugadores de {team_name}: {respuesta.status_code}")
-        return []
+    while True:
+        try:
+            respuesta = requests.get(
+                f"{BASE_URL}/players",
+                headers=HEADERS,
+                params={
+                    "team": team_id,
+                    "season": TEMPORADA,
+                    "league": LIGA_PROFESIONAL_ID,
+                    "page": pagina,
+                }
+            )
 
-    datos = respuesta.json()
-    return datos.get("response", [])
+            if respuesta.status_code == 429:
+                print(f"  ⚠️  Rate limit alcanzado. Esperando 60 segundos...")
+                time.sleep(60)
+                continue  # reintenta la misma página
 
+            if respuesta.status_code != 200:
+                print(f"  ⚠️  Error HTTP {respuesta.status_code} para {team_name} (página {pagina})")
+                break
+
+            datos = respuesta.json()
+            jugadores_pagina = datos.get("response", [])
+            if not jugadores_pagina:
+                break
+
+            jugadores_total.extend(jugadores_pagina)
+            pagina += 1
+
+            
+            time.sleep(3)
+
+            if pagina > 10:
+                break
+
+        except Exception as e:
+            print(f"  ⚠️  Excepción: {e}")
+            break
+
+    return jugadores_total
 
 def jugador_existe(db, nombre: str, club: Club) -> bool:
     """
@@ -258,6 +292,8 @@ def seed_players():
 
             # Guardamos después de cada equipo para no perder datos si algo falla
             db.commit()
+
+            time.sleep(5)
 
     except Exception as e:
         db.rollback()
