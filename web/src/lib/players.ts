@@ -29,6 +29,25 @@ export function ordenarPorPosicion(jugadores: Player[]): Player[] {
 
 const NOMBRE_GRUPO = ["🧤 Arqueros", "🛡️ Defensores", "🎯 Mediocampistas", "⚽ Delanteros"];
 
+// Para el filtro de posición del listado: cada grupo con sus posiciones,
+// así se puede filtrar por una posición puntual o por el grupo entero.
+export const GRUPOS_DE_POSICIONES = [
+  { clave: "arqueros", titulo: "Arqueros" },
+  { clave: "defensores", titulo: "Defensores" },
+  { clave: "mediocampistas", titulo: "Mediocampistas" },
+  { clave: "delanteros", titulo: "Delanteros" },
+].map((grupo, i) => ({
+  ...grupo,
+  posiciones: Object.keys(GRUPO_POR_POSICION).filter((p) => GRUPO_POR_POSICION[p] === i),
+}));
+
+// Posiciones que corresponden a un valor del filtro: una posición del enum
+// o la clave de un grupo. Un valor desconocido no filtra nada (null).
+export function posicionesDelFiltro(valor: string): string[] | null {
+  if (valor in GRUPO_POR_POSICION) return [valor];
+  return GRUPOS_DE_POSICIONES.find((g) => g.clave === valor)?.posiciones ?? null;
+}
+
 export type GrupoDeJugadores = { titulo: string; jugadores: Player[] };
 
 // Igual que ordenarPorPosicion, pero devuelve los jugadores separados en

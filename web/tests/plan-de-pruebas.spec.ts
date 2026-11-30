@@ -99,6 +99,49 @@ test.describe("CU-04 Ordenar jugadores por puntaje", () => {
   });
 });
 
+test.describe("CU-14 Filtrar jugadores", () => {
+  test("CP-29 filtrar por grupo de posición y rango de edad", async ({ page }) => {
+    await page.goto("/jugadores");
+    await page.getByLabel("Posición").selectOption("delanteros");
+    await page.getByLabel("Edad desde").fill("20");
+    await page.getByLabel("Edad hasta").fill("25");
+    await page.getByRole("button", { name: "Filtrar" }).click();
+    await expect(page).toHaveURL(/posicion=delanteros/);
+    // Mientras el servidor arma la página filtrada se ve "Cargando...".
+    await expect(page.locator(".tarjeta").first()).toBeVisible();
+
+    const posiciones = await page.locator(".tarjeta .posicion").allTextContents();
+    expect(posiciones.length).toBeGreaterThan(0);
+    for (const p of posiciones) {
+      expect(["Delantero Centro", "Extremo Derecho", "Extremo Izquierdo"]).toContain(p);
+    }
+    const edades = (await page.locator(".tarjeta p", { hasText: "años" }).allTextContents()).map((t) =>
+      Number(t.match(/(\d+) años/)![1])
+    );
+    for (const e of edades) expect(e >= 20 && e <= 25).toBe(true);
+  });
+
+  test("CP-30 el orden y la paginación conservan los filtros", async ({ page }) => {
+    await page.goto("/jugadores?posicion=defensores");
+    await page.getByRole("link", { name: /Mayor puntaje/ }).click();
+    await expect(page).toHaveURL(/orden=mejor/);
+    await expect(page).toHaveURL(/posicion=defensores/);
+    await expect(page.getByLabel("Posición")).toHaveValue("defensores");
+    await expect(page.getByRole("link", { name: "Siguiente →" })).toHaveAttribute(
+      "href",
+      "/jugadores?orden=mejor&posicion=defensores&pagina=2"
+    );
+  });
+
+  test("CP-31 filtros sin resultados lo informan y se pueden quitar", async ({ page }) => {
+    await page.goto("/jugadores?posicion=Arquero&edad_min=45");
+    await expect(page.getByText("No hay jugadores con esos filtros.")).toBeVisible();
+    await page.getByRole("link", { name: "Quitar los filtros" }).click();
+    await expect(page).toHaveURL(/\/jugadores$/);
+    await expect(page.locator(".tarjeta")).toHaveCount(60);
+  });
+});
+
 test.describe("CU-05 Buscar jugador", () => {
   test("CP-09 buscar por parte del nombre encuentra al jugador", async ({ page }) => {
     await page.goto("/");
